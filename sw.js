@@ -1,4 +1,4 @@
-const C='takror-2026.12.28-edfac',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='takror-2026.12.28-b1370',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('takror-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>self.clients.matchAll()).then(l=>l.forEach(c=>c.postMessage({takror:C.slice(7)})))));
 /* avval internet (3,5 soniya), bo'lmasa saqlangan nusxa */
